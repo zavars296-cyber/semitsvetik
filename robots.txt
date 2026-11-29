@@ -1,5 +1,3 @@
 User-Agent: *
-Allow: /
-Disallow: /admin/
+Disallow: /
 
-Sitemap: https://zavars296-cyber.github.io/semitsvetik/sitemap.xml
