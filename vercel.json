@@ -1,1 +1,6 @@
-{ "$schema": "https://openapi.vercel.sh/vercel.json", "framework": "nextjs" }
+{
+  "framework": "nextjs",
+  "rewrites": [
+    { "source": "/google741abdc3e0e1003c.html", "destination": "/google741abdc3e0e1003c" }
+  ]
+}
