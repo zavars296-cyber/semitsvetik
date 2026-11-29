@@ -37,3 +37,15 @@ export function slugify(s: string): string {
   return s.toLowerCase().split('').map((c) => map[c] ?? c).join('')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || `item-${Date.now().toString(36)}`;
 }
+
+/** Instagram username from a profile URL (e.g. https://www.instagram.com/name/ → name). */
+export function igUsername(url: string) {
+  const m = (url || '').match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+  return m ? m[1] : '';
+}
+
+/** Link that opens a Direct chat with the account (app on phones, web on desktop). */
+export function igDirectHref(url: string) {
+  const u = igUsername(url);
+  return u ? `https://ig.me/m/${u}` : url;
+}

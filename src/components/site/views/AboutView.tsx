@@ -6,14 +6,14 @@ import { PageHero, SectionHeading } from '../Section';
 import { Reveal } from '../Reveal';
 import { Icon } from '../Icon';
 import { LogoMark } from '../Logo';
-import { TeacherCard, colorClasses } from '../Cards';
+import { colorClasses } from '../Cards';
 import { img, paragraphs } from '@/lib/format';
 import { petalOrder } from '../Petal';
 
 const tones = ['bg-red-soft text-red', 'bg-orange-soft text-orange-deep', 'bg-green-soft text-green-deep', 'bg-blue-soft text-blue', 'bg-violet-soft text-violet', 'bg-cyan-soft text-cyan-deep'];
 
 export function AboutView() {
-  const { settings: s, teachers, photos, albums } = useContent().content;
+  const { settings: s, photos, albums } = useContent().content;
   const facility = photos.filter((p) => albums.find((a) => a.id === p.album_id)?.category === 'classrooms').slice(0, 6);
   return (
     <>
@@ -60,11 +60,6 @@ export function AboutView() {
         </section>
       )}
 
-      <section className="container-x py-14">
-        <SectionHeading eyebrow="Команда" title="Наші педагоги" text={teachers.length ? undefined : s.teamText}
-          action={<Link href="/teachers/" className="btn-ghost shrink-0">Уся команда <Icon name="arrow" className="h-4 w-4" /></Link>} />
-        {teachers.length > 0 && <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{teachers.slice(0, 3).map((t) => <TeacherCard key={t.id} t={t} />)}</div>}
-      </section>
     </>
   );
 }

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useContent } from '@/lib/content';
 import { getSupabase } from '@/lib/supabase';
-import { telHref } from '@/lib/format';
+import { igDirectHref, telHref } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { Icon } from './Icon';
 
@@ -19,6 +19,20 @@ export function validatePhone(v: string) {
   return /^\+?[0-9 ()-]{9,20}$/.test(v.trim()) && digits.length >= 9 && digits.length <= 15;
 }
 
+const kindLabel: Record<Kind, string> = { registration: 'Запис', question: 'Питання', birthday: 'День народження' };
+
+function buildSummary(kind: Kind, d: { parent_name: string; phone: string; child_age: string; program: string; message: string }, method: string) {
+  return [
+    `Заявка з сайту: ${kindLabel[kind]}`,
+    `Ім'я: ${d.parent_name}`,
+    `Телефон: ${d.phone}`,
+    d.child_age && `Вік дитини: ${d.child_age}`,
+    d.program && `Програма: ${d.program}`,
+    `Зв'язок: ${method}`,
+    d.message && `Коментар: ${d.message}`,
+  ].filter(Boolean).join('\n');
+}
+
 export function RegistrationForm({ kind = 'registration', defaultProgram = '', compact = false }: { kind?: Kind; defaultProgram?: string; compact?: boolean }) {
   const { settings, programs } = useContent().content;
   const started = useRef(Date.now());
@@ -26,6 +40,8 @@ export function RegistrationForm({ kind = 'registration', defaultProgram = '', c
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [summary, setSummary] = useState('');
+  const [copied, setCopied] = useState(false);
   const phone = settings.phones[0];
 
   useEffect(() => {
@@ -70,7 +86,27 @@ export function RegistrationForm({ kind = 'registration', defaultProgram = '', c
         : 'Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам.');
       return;
     }
+    const text = buildSummary(kind, data, methods.find((m) => m.v === data.contact_method)?.l || data.contact_method);
+    setSummary(text);
+    if (settings.notifyKey) {
+      // Best effort: the request is already saved; email is only a notification.
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: settings.notifyKey,
+          subject: `Нова заявка з сайту — ${data.parent_name}`,
+          from_name: `Сайт «${settings.name}»`,
+          message: text,
+        }),
+      }).catch(() => {});
+    }
     setStatus('done');
+  }
+
+  function copySummary() {
+    // Not awaited: the link must open within the same tap, or phones block it.
+    navigator.clipboard?.writeText(summary).then(() => setCopied(true), () => {});
   }
 
   if (status === 'done') {
@@ -79,6 +115,15 @@ export function RegistrationForm({ kind = 'registration', defaultProgram = '', c
         <div className="grid h-16 w-16 place-items-center rounded-full bg-green-soft text-green"><Icon name="check" className="h-8 w-8" strokeWidth={2.4} /></div>
         <h3 className="h-display mt-5 text-2xl">Заявку надіслано!</h3>
         <p className="mt-3 max-w-sm text-ink-soft">{t.form.success}</p>
+        {settings.instagram && summary && (
+          <div className="mt-6 w-full max-w-sm rounded-2xl bg-paper-cool p-5">
+            <p className="text-sm text-ink-soft">Хочете швидше? Надішліть заявку нам в Instagram Direct — текст скопіюється, просто вставте його в чат.</p>
+            <a href={igDirectHref(settings.instagram)} target="_blank" rel="noopener" onClick={copySummary} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange via-red to-violet px-5 py-3 font-semibold text-white shadow-soft">
+              <Icon name="instagram" className="h-5 w-5" /> Надіслати в Instagram Direct
+            </a>
+            {copied && <p className="mt-2 text-xs text-green">Текст заявки скопійовано — вставте його в чат.</p>}
+          </div>
+        )}
       </div>
     );
   }

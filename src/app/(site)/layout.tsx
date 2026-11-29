@@ -4,7 +4,7 @@ import { Header } from '@/components/site/Header';
 import { Footer } from '@/components/site/Footer';
 import { MobileBar } from '@/components/site/MobileBar';
 import { PreviewBanner } from '@/components/site/PreviewBanner';
-import { SITE_URL } from '@/lib/config';
+import { PRIMARY_URL as SITE_URL } from '@/lib/config';
 
 function jsonLd() {
   const s = staticContent.settings;
@@ -12,13 +12,15 @@ function jsonLd() {
     '@context': 'https://schema.org',
     '@type': 'ChildCare',
     name: s.fullName,
-    alternateName: ['Семицвіт', 'Семицветик'],
+    alternateName: ['Семицвіт', 'Семицветик', 'Дитячий центр Семицвіт', 'Детский центр Семицветик', 'Семицветик детский центр', 'Семицвіт Запоріжжя'],
     description: s.seoDescription,
     url: SITE_URL + '/',
     logo: `${SITE_URL}/brand/logo.png`,
     image: `${SITE_URL}/brand/og.png`,
     telephone: s.phones[0] || undefined,
     address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: s.city, addressCountry: 'UA' },
+    areaServed: { '@type': 'City', name: 'Запоріжжя' },
+    hasMap: s.mapsUrl || undefined,
     sameAs: [s.instagram, s.facebook].filter(Boolean),
   };
 }

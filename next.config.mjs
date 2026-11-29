@@ -14,7 +14,8 @@ const nextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
-  env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_SITE_URL: siteUrl },
+  // Only the Vercel build is indexed by search engines; other copies are mirrors (noindex).
+  env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_SITE_URL: siteUrl, NEXT_PUBLIC_IS_PRIMARY: onVercel ? '1' : '' },
 };
 
 export default nextConfig;

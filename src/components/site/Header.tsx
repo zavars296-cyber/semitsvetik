@@ -13,7 +13,6 @@ import { telHref } from '@/lib/format';
 const nav = [
   { href: '/about/', label: t.nav.about },
   { href: '/programs/', label: t.nav.programs },
-  { href: '/teachers/', label: t.nav.teachers },
   { href: '/gallery/', label: t.nav.gallery },
   { href: '/news/', label: t.nav.news },
   { href: '/birthday/', label: t.nav.birthday },

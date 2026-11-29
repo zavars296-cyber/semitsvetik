@@ -6,7 +6,7 @@ import { Reveal } from '../Reveal';
 import { Icon } from '../Icon';
 import { MapEmbed } from '../MapEmbed';
 import { RegistrationForm } from '../RegistrationForm';
-import { telHref } from '@/lib/format';
+import { igDirectHref, telHref } from '@/lib/format';
 
 export function ContactsView() {
   const { settings: s } = useContent().content;
@@ -15,6 +15,7 @@ export function ContactsView() {
     s.viber && { href: s.viber, label: 'Viber', icon: 'chat', tone: 'bg-violet-soft text-violet' },
     s.telegram && { href: s.telegram, label: 'Telegram', icon: 'send', tone: 'bg-cyan-soft text-cyan-deep' },
     s.whatsapp && { href: s.whatsapp, label: 'WhatsApp', icon: 'chat', tone: 'bg-green-soft text-green-deep' },
+    s.instagram && { href: igDirectHref(s.instagram), label: 'Instagram Direct', icon: 'instagram', tone: 'bg-orange-soft text-orange-deep' },
     s.instagram && { href: s.instagram, label: 'Instagram', icon: 'instagram', tone: 'bg-red-soft text-red' },
     s.facebook && { href: s.facebook, label: 'Facebook', icon: 'facebook', tone: 'bg-blue-soft text-blue' },
   ].filter(Boolean) as { href: string; label: string; icon: string; tone: string }[];

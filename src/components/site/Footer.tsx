@@ -43,7 +43,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-ink-mute sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {s.fullName}. Усі права захищено.</p>
+          <p>© {new Date().getFullYear()} {s.fullName} (Семицветик), Запоріжжя. Усі права захищено.</p>
           <div className="flex gap-4">
             <Link href="/privacy/" className="hover:text-ink">Політика конфіденційності</Link>
             <Link href="/admin/" className="hover:text-ink">Вхід для персоналу</Link>

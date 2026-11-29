@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/config';
+import { IS_PRIMARY, PRIMARY_URL } from '@/lib/config';
 
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: '*', allow: '/', disallow: ['/admin/'] }], sitemap: `${SITE_URL}/sitemap.xml` };
+  if (!IS_PRIMARY) return { rules: [{ userAgent: '*', disallow: '/' }] };
+  return { rules: [{ userAgent: '*', allow: '/', disallow: ['/admin/'] }], sitemap: `${PRIMARY_URL}/sitemap.xml`, host: PRIMARY_URL };
 }

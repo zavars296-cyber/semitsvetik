@@ -8,7 +8,7 @@ import { Petal } from '../Petal';
 import { Icon } from '../Icon';
 import { Reveal } from '../Reveal';
 import { SectionHeading } from '../Section';
-import { PostCard, ProgramCard, TeacherCard } from '../Cards';
+import { PostCard, ProgramCard } from '../Cards';
 import { RegistrationForm } from '../RegistrationForm';
 import { MapEmbed } from '../MapEmbed';
 import { img, telHref } from '@/lib/format';
@@ -75,7 +75,7 @@ function Hero() {
 }
 
 export function HomeView() {
-  const { settings: s, programs, teachers, posts, photos, testimonials } = useContent().content;
+  const { settings: s, programs, posts, photos, testimonials } = useContent().content;
   const active = programs.filter((p) => p.is_active);
   const now = Date.now();
   const latest = [...posts].sort((a, b) => {
@@ -92,7 +92,7 @@ export function HomeView() {
         <SectionHeading eyebrow="Наші програми" title="Усе для гармонійного розвитку дитини"
           text="Обирайте напрям — або приходьте на знайомство, і ми разом підберемо найкраще для вашої дитини."
           action={<Link href="/programs/" className="btn-ghost shrink-0">{t.cta.allPrograms} <Icon name="arrow" className="h-4 w-4" /></Link>} />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={`grid gap-5 sm:grid-cols-2 ${active.length % 3 === 0 || active.length === 5 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {active.map((p, i) => <Reveal key={p.id} delay={i * 0.06}><ProgramCard p={p} /></Reveal>)}
         </div>
         <Reveal className="mt-5">
@@ -101,7 +101,7 @@ export function HomeView() {
             <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/15"><Icon name="gift" className="h-7 w-7" /></div>
             <div className="relative flex-1">
               <h3 className="font-display text-xl font-semibold">Дні народження та дитячі свята</h3>
-              <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-white/80">Свято для іменинника та друзів — весело для дітей і без клопоту для батьків.</p>
+              <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-white/80">Піньята, квести, вечірки, програми з аніматорами та майстер-класи — свято на ваш смак.</p>
             </div>
             <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink">Детальніше <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" /></span>
           </Link>
@@ -122,31 +122,6 @@ export function HomeView() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="container-x py-16 sm:py-24">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <Reveal>
-            <p className="eyebrow"><span className="h-1.5 w-6 rounded-full bg-spectrum" />Наша команда</p>
-            <h2 className="h-display mt-3 text-3xl sm:text-4xl">Педагоги, яким довіряють найдорожче</h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">{s.teamText}</p>
-            <Link href="/teachers/" className="btn-primary mt-7">Познайомитися з командою <Icon name="arrow" className="h-4 w-4" /></Link>
-          </Reveal>
-          {teachers.length > 0 ? (
-            <div className="grid grid-cols-2 gap-4">
-              {teachers.slice(0, 2).map((tt, i) => <Reveal key={tt.id} delay={i * 0.1}><TeacherCard t={tt} /></Reveal>)}
-            </div>
-          ) : (
-            <Reveal delay={0.1}>
-              <div className="card relative overflow-hidden p-8 sm:p-10">
-                <div aria-hidden className="absolute -right-10 -top-10 w-40 opacity-90"><Petal color="cyan" id="team-c" rotate={30} /></div>
-                <div aria-hidden className="absolute -bottom-12 right-16 w-28 opacity-90"><Petal color="yellow" id="team-y" rotate={-160} /></div>
-                <blockquote className="relative max-w-md font-display text-2xl leading-snug text-ink">«{s.aboutPhilosophy.split('.')[0]}.»</blockquote>
-                <p className="relative mt-5 text-sm font-medium text-ink-mute">— підхід центру «Семицвіт»</p>
-              </div>
-            </Reveal>
-          )}
         </div>
       </section>
 

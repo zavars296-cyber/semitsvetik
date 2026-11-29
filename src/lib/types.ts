@@ -34,6 +34,8 @@ export interface SiteSettings {
   seoTitle: string;
   seoDescription: string;
   announcement: string;
+  /** Web3Forms access key: new registrations are also emailed. Public by design. */
+  notifyKey?: string;
 }
 
 export interface Program {
