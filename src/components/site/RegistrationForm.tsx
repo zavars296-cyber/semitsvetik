@@ -88,13 +88,14 @@ export function RegistrationForm({ kind = 'registration', defaultProgram = '', c
     }
     const text = buildSummary(kind, data, methods.find((m) => m.v === data.contact_method)?.l || data.contact_method);
     setSummary(text);
-    if (settings.notifyKey) {
+    const notifyKey = settings.notifyKey || process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '';
+    if (notifyKey) {
       // Best effort: the request is already saved; email is only a notification.
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          access_key: settings.notifyKey,
+          access_key: notifyKey,
           subject: `Нова заявка з сайту — ${data.parent_name}`,
           from_name: `Сайт «${settings.name}»`,
           message: text,

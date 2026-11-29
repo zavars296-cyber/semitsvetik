@@ -13,7 +13,7 @@ export function Contacts() {
           </div>
           <TextField label="Телефони (кожен з нового рядка)" rows={2} value={(s.phones || []).join('\n')} onChange={(v) => set({ phones: v.split('\n').map((x: string) => x.trim()).filter(Boolean) })} help="Перший номер — головний (кнопка «Зателефонувати»)." />
           <TextField label="Email" value={s.email} onChange={(v) => set({ email: v })} />
-          <TextField label="Ключ для листів про нові заявки (Web3Forms)" value={s.notifyKey} onChange={(v) => set({ notifyKey: v.trim() })} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" help="Отримайте безкоштовний ключ на web3forms.com, вказавши пошту, куди мають приходити заявки, і вставте його сюди. Порожньо — листи не надсилаються (заявки все одно є в розділі «Заявки»)." />
+          <TextField label="Ключ для листів про нові заявки (Web3Forms)" value={s.notifyKey} onChange={(v) => set({ notifyKey: v.trim() })} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" help="Отримайте безкоштовний ключ на web3forms.com, вказавши пошту, куди мають приходити заявки, і вставте його сюди. Порожньо — використовується ключ, вбудований у сайт. Заявки в будь-якому разі є в розділі «Заявки»." />
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField label="Instagram (посилання)" value={s.instagram} onChange={(v) => set({ instagram: v })} />
             <TextField label="Facebook (посилання)" value={s.facebook} onChange={(v) => set({ facebook: v })} />
