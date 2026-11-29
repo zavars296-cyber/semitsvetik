@@ -46,7 +46,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} {s.fullName} (Семицветик), Запоріжжя. Усі права захищено.</p>
           <div className="flex gap-4">
             <Link href="/privacy/" className="hover:text-ink">Політика конфіденційності</Link>
-            <Link href="/admin/" className="hover:text-ink">Вхід для персоналу</Link>
+            <Link href="/admin/" rel="nofollow" className="hover:text-ink">Вхід для персоналу</Link>
           </div>
         </div>
       </div>
