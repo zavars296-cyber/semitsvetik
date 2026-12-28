@@ -194,7 +194,7 @@ export function RegistrationForm({ kind = 'registration', defaultProgram = '', c
         <button type="submit" disabled={status === 'sending'} className="btn-accent !px-7 !py-3.5 text-base">
           {status === 'sending' ? t.form.sending : t.form.submit}
         </button>
-        {phone && <a href={telHref(phone)} className="btn-ghost !py-3.5"><Icon name="phone" className="h-4 w-4" /> або зателефонуйте: {phone}</a>}
+        {phone && <a href={telHref(phone)} className="btn-ghost !py-3.5"><span className="text-center"><Icon name="phone" className="mr-2 inline-block h-4 w-4 align-[-3px]" />або зателефонуйте: <span className="whitespace-nowrap">{phone}</span></span></a>}
       </div>
     </form>
   );
